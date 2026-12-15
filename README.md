@@ -6,7 +6,7 @@ Microsoft Fabric | PySpark | T-SQL | Power BI | DAX | Row-level security
 
 ![Overview page of the Hospital Inpatient Flow Dashboard](docs/screenshots/05_report_overview.png)
 
-Leadership memo: [MEMO_LINK]
+Leadership memo: [2-page PDF](docs/leadership_memo.pdf)
 
 ---
 
