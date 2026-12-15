@@ -1,8 +1,8 @@
 # Leadership memo: inpatient flow
 
-**To:** Regional Health Network senior leadership
-**From:** Vamsi Bhogaraju, Data Analyst
-**Date:** December 2026
+**To:** Regional Health Network senior leadership\
+**From:** Vamsi Bhogaraju, Data Analyst\
+**Date:** December 2026\
 **Period:** FY2024-25 and FY2025-26, 4 sites (Teaching Hospital, Community Hospital North, Community Hospital East, Rural Hospital)
 
 ## Summary
@@ -19,7 +19,7 @@ Across the network, typical stays match the expected length of stay (ELOS): the 
 | COPD | 1.11 (11% longer) |
 | Heart failure | 1.08 (8% longer) |
 
-For these three conditions, 7.1% of CHE stays are long-stay outliers, compared with 4.9% for the site overall.
+For these three conditions, 7.1% of CHE stays are long-stay outliers, compared with 4.0% at the other sites for the same conditions.
 
 **Recommendation:** review discharge planning at CHE for these three conditions (clinical pathways, planning discharge from admission, weekend discharges).
 
@@ -56,4 +56,4 @@ For patients under 75, the pattern reverses (10.5% without support vs 12.3% with
 4. Track these measures on the Hospital Inpatient Flow Dashboard each quarter.
 
 ## About the data
-Synthetic data in the CIHI Discharge Abstract Database (DAD) format for a fictional network. Length of stay vs expected uses typical cases only (transfers, deaths, sign-outs and long-stay outliers excluded). Readmissions use Ontario HIG-selected conditions and exclude transfers. All rates are total numerator divided by total denominator. Network = all 4 sites combined.
+Synthetic data in the CIHI Discharge Abstract Database (DAD) format for a fictional network. Length of stay vs expected uses typical cases only (transfers, deaths, sign-outs and long-stay outliers excluded). Readmissions use Ontario HIG-selected conditions and exclude deaths and transfers out. All rates are total numerator divided by total denominator. Network = all 4 sites combined.
