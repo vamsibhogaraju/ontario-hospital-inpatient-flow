@@ -1,0 +1,32 @@
+model Model
+	culture: en-CA
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-CA
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["dim_age_group","dim_cmg","dim_date","dim_diagnosis","dim_disposition","dim_service","dim_site","fact_stay","dim_fiscal_quarter","network_benchmark"]
+
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
+
+ref table dim_age_group
+ref table dim_cmg
+ref table dim_date
+ref table dim_diagnosis
+ref table dim_disposition
+ref table dim_service
+ref table dim_site
+ref table fact_stay
+ref table dim_fiscal_quarter
+ref table network_benchmark
+ref table site_access
+ref table 'KPI measures'
+
+ref role 'Site access'
+
+ref cultureInfo en-CA
+

@@ -1,0 +1,470 @@
+table fact_stay
+	lineageTag: 77ac301f-ed47-459e-a700-1cfaaf46832b
+
+	column abstract_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 94b96dde-71c6-43c8-904f-07c566c3321c
+		summarizeBy: none
+		sourceColumn: abstract_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column patient_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3f51e3cf-617c-468a-a6e0-d9315b326e3b
+		summarizeBy: none
+		sourceColumn: patient_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column institution_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3f1e64af-555f-4151-b0c4-231b5481dc55
+		summarizeBy: none
+		sourceColumn: institution_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column institution_code
+		dataType: string
+		isHidden
+		lineageTag: d7773c78-b21a-40b8-8976-536aedce0d7f
+		summarizeBy: none
+		sourceColumn: institution_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column admit_datetime
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: bce624a4-7551-4894-bf35-79f7aa69ee3e
+		summarizeBy: none
+		sourceColumn: admit_datetime
+
+		annotation SummarizationSetBy = Automatic
+
+	column discharge_datetime
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: cec51161-f1d1-453c-88ba-1570e09e749c
+		summarizeBy: none
+		sourceColumn: discharge_datetime
+
+		annotation SummarizationSetBy = Automatic
+
+	column admit_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9fe9fff7-e378-4b1a-98d4-5dad447e9130
+		summarizeBy: none
+		sourceColumn: admit_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column discharge_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 45f4aafb-b9f3-42a6-ad6b-e9ee4714a855
+		summarizeBy: none
+		sourceColumn: discharge_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year
+		dataType: string
+		isHidden
+		lineageTag: 169723e5-ead7-4662-8eac-7c68af51b1e0
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_quarter
+		dataType: string
+		isHidden
+		lineageTag: ca408aff-1939-42dd-9d53-29d2704e5be5
+		summarizeBy: none
+		sourceColumn: fiscal_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year_quarter
+		dataType: string
+		isHidden
+		lineageTag: c36765ab-dc0c-4d82-8498-438c09c50d11
+		summarizeBy: none
+		sourceColumn: fiscal_year_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column admit_category
+		dataType: string
+		lineageTag: ce378473-08f3-449b-b3a9-898ffe4dfa07
+		summarizeBy: none
+		sourceColumn: admit_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column entry_code
+		dataType: string
+		isHidden
+		lineageTag: 8eb18602-0227-4d2e-9c92-f47b6bd018ae
+		summarizeBy: none
+		sourceColumn: entry_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column mrp_service_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2200fa48-4386-46bf-87e8-bf3d84d40f96
+		summarizeBy: none
+		sourceColumn: mrp_service_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column mrdx_code
+		dataType: string
+		isHidden
+		lineageTag: a51bc293-b910-4027-b2e4-897f50097d2a
+		summarizeBy: none
+		sourceColumn: mrdx_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmg_code
+		dataType: string
+		isHidden
+		lineageTag: 0537c14c-71a8-490b-9e34-28c4dc2a44ea
+		summarizeBy: none
+		sourceColumn: cmg_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column case_group
+		dataType: string
+		isHidden
+		lineageTag: 1a0b4af1-e959-4db5-93c8-21134d9f2c5e
+		summarizeBy: none
+		sourceColumn: case_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_hig_selected
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3dd7df18-e8b2-40fa-8a2f-7ddc00528d0d
+		summarizeBy: none
+		sourceColumn: is_hig_selected
+
+		annotation SummarizationSetBy = Automatic
+
+	column comorbidity_level
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d579121-d815-467d-8ea6-d1c7af84d6e2
+		summarizeBy: none
+		sourceColumn: comorbidity_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column riw
+		dataType: double
+		isHidden
+		lineageTag: 8747dad0-395c-46b4-9715-981471f7b934
+		summarizeBy: none
+		sourceColumn: riw
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column age_at_admission
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 85eb603e-1141-4d43-9439-0271a047dbec
+		summarizeBy: none
+		sourceColumn: age_at_admission
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_group
+		dataType: string
+		isHidden
+		lineageTag: f28e3f0f-8481-4f48-a5a0-5a2f326afbc2
+		summarizeBy: none
+		sourceColumn: age_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column sex
+		dataType: string
+		lineageTag: 02585038-f5c4-467e-91da-b43d88db16c5
+		summarizeBy: none
+		sourceColumn: sex
+
+		annotation SummarizationSetBy = Automatic
+
+	column income_quintile
+		dataType: int64
+		formatString: 0
+		lineageTag: 44621c45-42fc-4c4d-bf00-23f20e6c2cc8
+		summarizeBy: none
+		sourceColumn: income_quintile
+
+		annotation SummarizationSetBy = Automatic
+
+	column discharge_disposition
+		dataType: string
+		isHidden
+		lineageTag: 7770f1fa-575a-4cb5-9e72-af607cdc24f6
+		summarizeBy: none
+		sourceColumn: discharge_disposition
+
+		annotation SummarizationSetBy = Automatic
+
+	column disposition_group
+		dataType: string
+		isHidden
+		lineageTag: b57ca219-1610-4357-ad17-7b2d8817bcb4
+		summarizeBy: none
+		sourceColumn: disposition_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_has_warning
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 288811d0-dd7d-4f60-8d0c-11807c62c734
+		summarizeBy: none
+		sourceColumn: dq_has_warning
+
+		annotation SummarizationSetBy = Automatic
+
+	column acute_los_days
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e3969882-43be-4c83-987e-49337c91ab3e
+		summarizeBy: none
+		sourceColumn: acute_los_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column elos_days
+		dataType: double
+		isHidden
+		lineageTag: b5d33893-a1eb-43e6-9516-aa9b830bbe15
+		summarizeBy: none
+		sourceColumn: elos_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column los_minus_elos_days
+		dataType: double
+		isHidden
+		lineageTag: 68298c7a-51d6-4bba-a4d2-8be4656b1ceb
+		summarizeBy: none
+		sourceColumn: los_minus_elos_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column alc_los_days
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 796d5a7f-2f7e-414f-8ddc-15dd3cf5a61d
+		summarizeBy: none
+		sourceColumn: alc_los_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_los_days
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 55277a0a-cef3-45b2-9ca8-002cbf99a415
+		summarizeBy: none
+		sourceColumn: total_los_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_alc
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2c0a4691-e702-47f0-9f23-f02fa838260e
+		summarizeBy: none
+		sourceColumn: has_alc
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_newborn
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 03e8cc25-8975-4191-ab4c-75f32ba22e0c
+		summarizeBy: none
+		sourceColumn: is_newborn
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_died
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 806adea3-1944-4576-9543-c39415811abb
+		summarizeBy: none
+		sourceColumn: is_died
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_transfer_out
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 09c63aef-44f8-43ae-9a8b-b7810da24b5b
+		summarizeBy: none
+		sourceColumn: is_transfer_out
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_left_against_advice
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 75918096-1d21-49f3-bcf1-755c510df6fe
+		summarizeBy: none
+		sourceColumn: is_left_against_advice
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_long_stay_outlier
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ab362a5e-2733-4016-aa1c-e0a0d21939e7
+		summarizeBy: none
+		sourceColumn: is_long_stay_outlier
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_typical_case
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ecfeb98a-a59c-4d41-a1cf-4735b06a1e2f
+		summarizeBy: none
+		sourceColumn: is_typical_case
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_readmit_index
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 631c58b4-86af-44d1-ad2f-91f5b0614e36
+		summarizeBy: none
+		sourceColumn: is_readmit_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column readmit_followup_complete
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: fdcce5ae-35ee-4793-8592-b903232cc7ad
+		summarizeBy: none
+		sourceColumn: readmit_followup_complete
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_readmission_30d
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1947f1a1-35f1-47c8-bb68-a7b6c6ab1190
+		summarizeBy: none
+		sourceColumn: has_readmission_30d
+
+		annotation SummarizationSetBy = Automatic
+
+	column readmission_abstract_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 29c61661-ad3f-4799-97ac-a1bf8c62039d
+		summarizeBy: none
+		sourceColumn: readmission_abstract_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_to_readmission
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fcffd22a-80f9-4bf4-a354-8b1f4fb7566e
+		summarizeBy: none
+		sourceColumn: days_to_readmission
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_readmission_30d
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5ee1dac4-1c6c-42e9-88e3-86e0aeb627f1
+		summarizeBy: none
+		sourceColumn: is_readmission_30d
+
+		annotation SummarizationSetBy = Automatic
+
+	column readmission_of_abstract_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ad91e10b-01ca-45c8-9e64-712aa4e54c36
+		summarizeBy: none
+		sourceColumn: readmission_of_abstract_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column _gold_ts
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 4ac6b6b2-5367-4602-afff-96614d72e4b0
+		summarizeBy: none
+		sourceColumn: _gold_ts
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_stay = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("p64nqkhbkwju5ffhmsdfpd2xqm-viqwsewzgr7u5kz23lfjnpqyoa.datawarehouse.fabric.microsoft.com", "lh_gold"),
+				    dbo_fact_stay = Source{[Schema="dbo",Item="fact_stay"]}[Data]
+				in
+				    dbo_fact_stay
+
+	annotation PBI_ResultType = Table
+

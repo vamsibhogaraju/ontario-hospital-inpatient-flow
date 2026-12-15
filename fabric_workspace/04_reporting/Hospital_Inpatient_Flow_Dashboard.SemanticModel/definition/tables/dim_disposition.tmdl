@@ -1,0 +1,44 @@
+table dim_disposition
+	lineageTag: 19d4c393-486a-4f10-8d94-3d546532f747
+
+	column disposition_code
+		dataType: string
+		isHidden
+		lineageTag: 476cfd05-c44e-4648-a178-168e624a4d17
+		summarizeBy: none
+		sourceColumn: disposition_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column disposition_description
+		dataType: string
+		lineageTag: 0bdbb571-665f-4f52-8de8-0eb020b6706a
+		summarizeBy: none
+		sourceColumn: disposition_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column disposition_group
+		dataType: string
+		lineageTag: ec9291ea-686e-457e-94e8-0986da1c651a
+		summarizeBy: none
+		sourceColumn: disposition_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discharge home group' = SWITCH ( dim_disposition[disposition_code], "04", "Home with support", "05", "Home without support", "Other destination" )
+		dataType: string
+		lineageTag: bb7046c3-8cd1-44f8-86df-5cfdd10749e5
+		summarizeBy: none
+
+	partition dim_disposition = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("p64nqkhbkwju5ffhmsdfpd2xqm-viqwsewzgr7u5kz23lfjnpqyoa.datawarehouse.fabric.microsoft.com", "lh_gold"),
+				    dbo_dim_disposition = Source{[Schema="dbo",Item="dim_disposition"]}[Data]
+				in
+				    dbo_dim_disposition
+
+	annotation PBI_ResultType = Table
+

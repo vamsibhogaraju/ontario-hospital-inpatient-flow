@@ -1,0 +1,83 @@
+table dim_site
+	lineageTag: a0ec1977-15d8-419d-9409-f7233a711948
+
+	column institution_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fe3ea6ce-bb70-4a53-ae81-632f4e134fff
+		summarizeBy: none
+		sourceColumn: institution_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column institution_code
+		dataType: string
+		lineageTag: 97739b5c-5f6b-47d0-8872-7c109bfc0106
+		summarizeBy: none
+		sourceColumn: institution_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column institution_name
+		dataType: string
+		lineageTag: dbe12077-2c07-4d1b-b25b-6befaba9b26a
+		summarizeBy: none
+		sourceColumn: institution_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column network_name
+		dataType: string
+		isHidden
+		lineageTag: 67cc6317-6ec3-43e4-9e2b-f51ba099e1c2
+		summarizeBy: none
+		sourceColumn: network_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column setting
+		dataType: string
+		lineageTag: a9e761dc-fec5-4a01-9865-84e2fbb06a45
+		summarizeBy: none
+		sourceColumn: setting
+
+		annotation SummarizationSetBy = Automatic
+
+	column oh_region
+		dataType: string
+		isHidden
+		lineageTag: 9dd179a3-8536-4a1b-b698-bdcaa62c0adf
+		summarizeBy: none
+		sourceColumn: oh_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column peer_group
+		dataType: string
+		lineageTag: 51fef49c-10ff-473e-98dc-b85782a2b617
+		summarizeBy: none
+		sourceColumn: peer_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column staffed_beds
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d2d2e1f-83f8-42ee-b6e1-50024116fb49
+		summarizeBy: none
+		sourceColumn: staffed_beds
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_site = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("p64nqkhbkwju5ffhmsdfpd2xqm-viqwsewzgr7u5kz23lfjnpqyoa.datawarehouse.fabric.microsoft.com", "lh_gold"),
+				    dbo_dim_site = Source{[Schema="dbo",Item="dim_site"]}[Data]
+				in
+				    dbo_dim_site
+
+	annotation PBI_ResultType = Table
+

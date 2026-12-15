@@ -1,0 +1,117 @@
+{
+  "name": "DAD Minimal",
+  "dataColors": [
+    "#1F4E79",
+    "#4A90C2",
+    "#9DB9D3",
+    "#E07A5F",
+    "#2BA39A",
+    "#C9A227",
+    "#7A7A7A",
+    "#2F3E46"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1E2A36",
+  "tableAccent": "#1F4E79",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 10.5,
+      "color": "#1E2A36"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 10.5,
+      "color": "#1E2A36"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 9,
+      "color": "#5F6B7A"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 22,
+      "color": "#1F4E79"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "padding": [
+          {
+            "top": 6,
+            "bottom": 6,
+            "left": 10,
+            "right": 10
+          }
+        ],
+        "title": [
+          {
+            "fontSize": 10.5,
+            "fontColor": {
+              "solid": {
+                "color": "#1E2A36"
+              }
+            }
+          }
+        ],
+        "subTitle": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#EEF2F6"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#EEF2F6"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "textbox": {
+      "*": {
+        "padding": [
+          {
+            "top": 2,
+            "bottom": 2,
+            "left": 4,
+            "right": 4
+          }
+        ]
+      }
+    }
+  }
+}

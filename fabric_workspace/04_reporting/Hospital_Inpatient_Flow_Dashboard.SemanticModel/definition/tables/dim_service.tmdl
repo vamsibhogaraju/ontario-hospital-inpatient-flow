@@ -1,0 +1,40 @@
+table dim_service
+	lineageTag: 86680709-32af-4818-a807-59083603eec0
+
+	column service_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9a42a6cb-6782-482a-9652-12ff939fc634
+		summarizeBy: none
+		sourceColumn: service_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_name
+		dataType: string
+		lineageTag: 7c41a886-f555-48d5-a725-a6dd25484ea1
+		summarizeBy: none
+		sourceColumn: service_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_group
+		dataType: string
+		lineageTag: 9aa17ba9-096b-4b43-9d16-be767500885b
+		summarizeBy: none
+		sourceColumn: service_group
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_service = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("p64nqkhbkwju5ffhmsdfpd2xqm-viqwsewzgr7u5kz23lfjnpqyoa.datawarehouse.fabric.microsoft.com", "lh_gold"),
+				    dbo_dim_service = Source{[Schema="dbo",Item="dim_service"]}[Data]
+				in
+				    dbo_dim_service
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,179 @@
+table 'KPI measures'
+	lineageTag: 75c61ac0-b0cd-4a11-91eb-94b8ca94a74f
+
+	measure Stays = COUNTROWS ( fact_stay )
+		formatString: #,0
+		displayFolder: Counts
+		lineageTag: 342a46bd-3cf8-46d2-88db-c5dc46779e33
+
+	measure 'Stays excluding newborns' = CALCULATE ( COUNTROWS ( fact_stay ), fact_stay[is_newborn] = FALSE () )
+		formatString: #,0
+		displayFolder: Counts
+		lineageTag: c952df04-a949-4ade-8da0-553e18d64a7a
+
+	measure 'Stays by admit date' = CALCULATE ( [Stays], USERELATIONSHIP ( fact_stay[admit_date_key], dim_date[date_key] ) )
+		formatString: #,0
+		displayFolder: Counts
+		lineageTag: 46d8701c-1cce-461a-95f9-2bdc4a24dc9b
+
+	measure 'Typical stays' = CALCULATE ( COUNTROWS ( fact_stay ), fact_stay[is_typical_case] = TRUE (), fact_stay[is_newborn] = FALSE () )
+		formatString: #,0
+		displayFolder: Q1 Longer than expected
+		lineageTag: 2f921e57-5230-4b0d-ad72-67a849f2fe94
+
+	measure 'Typical acute LOS days' = CALCULATE ( SUM ( fact_stay[acute_los_days] ), fact_stay[is_typical_case] = TRUE (), fact_stay[is_newborn] = FALSE () )
+		formatString: #,0
+		displayFolder: Q1 Longer than expected
+		lineageTag: 4f0dc142-5753-4a58-a157-3fc4eb2ef7e9
+
+	measure 'Typical ELOS days' = CALCULATE ( SUM ( fact_stay[elos_days] ), fact_stay[is_typical_case] = TRUE (), fact_stay[is_newborn] = FALSE () )
+		formatString: #,0.0
+		displayFolder: Q1 Longer than expected
+		lineageTag: ceb1cdb7-a5ae-47c2-b83f-ae0396b44a3e
+
+	measure 'LOS to ELOS ratio typical stays' = DIVIDE ( [Typical acute LOS days], [Typical ELOS days] )
+		formatString: 0.000
+		displayFolder: Q1 Longer than expected
+		lineageTag: 9a2a3a13-fadd-4474-bc90-b0c16ddbb9c1
+
+	measure 'Typical stays over ELOS' = CALCULATE ( [Typical stays], fact_stay[los_minus_elos_days] > 0 )
+		formatString: #,0
+		displayFolder: Q1 Longer than expected
+		lineageTag: 1cd0ad6f-0f01-4e9d-8a9f-a19f17abda4f
+
+	measure 'Typical days over ELOS' = CALCULATE ( SUM ( fact_stay[los_minus_elos_days] ), fact_stay[is_typical_case] = TRUE (), fact_stay[is_newborn] = FALSE () )
+		formatString: #,0.0
+		displayFolder: Q1 Longer than expected
+		lineageTag: e8301696-0042-4fd0-af86-a7c50d896f8e
+
+	measure 'Long-stay outliers' = CALCULATE ( COUNTROWS ( fact_stay ), fact_stay[is_long_stay_outlier] = TRUE (), fact_stay[is_newborn] = FALSE () )
+		formatString: #,0
+		displayFolder: Q1 Longer than expected
+		lineageTag: 76345e30-9064-408a-9441-755ddeceb995
+
+	measure 'Long-stay outlier rate' = DIVIDE ( [Long-stay outliers], [Stays excluding newborns] )
+		formatString: 0.0%
+		displayFolder: Q1 Longer than expected
+		lineageTag: ab1aa144-51db-40e1-ae33-d1b8d623eb46
+
+	measure 'Acute LOS days, all stays (newborns excluded)' = CALCULATE ( SUM ( fact_stay[acute_los_days] ), fact_stay[is_newborn] = FALSE () )
+		formatString: #,0
+		displayFolder: Q1 Longer than expected
+		lineageTag: ca219b64-38a5-40f5-a355-6bf6e5b30a0d
+
+	measure 'ELOS days, all stays (newborns excluded)' = CALCULATE ( SUM ( fact_stay[elos_days] ), fact_stay[is_newborn] = FALSE () )
+		formatString: #,0.0
+		displayFolder: Q1 Longer than expected
+		lineageTag: d8e90fe9-b121-4765-b788-ca29065f6f91
+
+	measure 'LOS to ELOS ratio, all stays (newborns excluded)' = DIVIDE ( [Acute LOS days, all stays (newborns excluded)], [ELOS days, all stays (newborns excluded)] )
+		formatString: 0.000
+		displayFolder: Q1 Longer than expected
+		lineageTag: e32a5d35-92a7-42a6-8398-da6c9927e08b
+
+	measure 'Total bed days' = CALCULATE ( SUM ( fact_stay[total_los_days] ), fact_stay[is_newborn] = FALSE () )
+		formatString: #,0
+		displayFolder: Q2 ALC
+		lineageTag: a07c00c1-93aa-4c88-b3ea-91788c3bb181
+
+	measure 'ALC days' = CALCULATE ( SUM ( fact_stay[alc_los_days] ), fact_stay[is_newborn] = FALSE () )
+		formatString: #,0
+		displayFolder: Q2 ALC
+		lineageTag: d0d4176f-238a-484c-87c9-c860c56aa877
+
+	measure 'Percent ALC days' = DIVIDE ( [ALC days], [Total bed days] )
+		formatString: 0.0%
+		displayFolder: Q2 ALC
+		lineageTag: 83f979b7-8513-4ada-8300-e586ba96d103
+
+	measure 'Stays with ALC' = CALCULATE ( COUNTROWS ( fact_stay ), fact_stay[has_alc] = TRUE (), fact_stay[is_newborn] = FALSE () )
+		formatString: #,0
+		displayFolder: Q2 ALC
+		lineageTag: 49d74777-79f7-4e32-941f-ba34027a8102
+
+	measure 'ALC rate' = DIVIDE ( [Stays with ALC], [Stays excluding newborns] )
+		formatString: 0.0%
+		displayFolder: Q2 ALC
+		lineageTag: 11053946-3e6b-48d6-8ee9-118d29514e2b
+
+	measure ALOS = DIVIDE ( [Total bed days], [Stays excluding newborns] )
+		formatString: 0.00
+		displayFolder: Q2 ALC
+		lineageTag: fc19c0b4-fc61-4117-a178-2d01053d1589
+
+	measure 'Index stays' = CALCULATE ( COUNTROWS ( fact_stay ), fact_stay[is_readmit_index] = TRUE (), fact_stay[readmit_followup_complete] = TRUE () )
+		formatString: #,0
+		displayFolder: Q3 Readmissions
+		lineageTag: 14cbaae7-1324-439c-bc29-a1e4471457fa
+
+	measure 'Readmitted within 30 days' = CALCULATE ( [Index stays], fact_stay[has_readmission_30d] = TRUE () )
+		formatString: #,0
+		displayFolder: Q3 Readmissions
+		lineageTag: 1eedb5cb-704c-46a2-91e9-4b277979f4f5
+
+	measure '30-day readmission rate' = DIVIDE ( [Readmitted within 30 days], [Index stays] )
+		formatString: 0.0%
+		displayFolder: Q3 Readmissions
+		lineageTag: aca66f19-42d6-462a-9d36-ae536719db97
+
+	measure 'Network LOS to ELOS ratio typical stays' = DIVIDE ( SUM ( network_benchmark[typical_acute_los_days] ), SUM ( network_benchmark[typical_elos_days] ) )
+		formatString: 0.000
+		displayFolder: Network
+		lineageTag: d784f4d7-0e88-4913-946a-c49b2134e44f
+
+	measure 'Network Percent ALC days' = DIVIDE ( SUM ( network_benchmark[alc_days] ), SUM ( network_benchmark[total_bed_days] ) )
+		formatString: 0.0%
+		displayFolder: Network
+		lineageTag: f26cb615-13b8-4826-a6ba-c3135621e54c
+
+	measure 'Network ALC rate' = DIVIDE ( SUM ( network_benchmark[stays_with_alc] ), SUM ( network_benchmark[stays_excl_newborns] ) )
+		formatString: 0.0%
+		displayFolder: Network
+		lineageTag: 56bb4e1a-e2c7-4aad-b8c5-8a87fdef90cd
+
+	measure 'Network ALOS' = DIVIDE ( SUM ( network_benchmark[total_bed_days] ), SUM ( network_benchmark[stays_excl_newborns] ) )
+		formatString: 0.00
+		displayFolder: Network
+		lineageTag: 7837cdfa-9154-4ef2-a942-6f398d0997a4
+
+	measure 'Network 30-day readmission rate' = DIVIDE ( SUM ( network_benchmark[readmitted_30d] ), SUM ( network_benchmark[index_stays] ) )
+		formatString: 0.0%
+		displayFolder: Network
+		lineageTag: 14b46fbb-f1d0-4eb3-9c7c-e096f9755073
+
+	measure 'Network label LOS to ELOS' = "Network: " & FORMAT ( [Network LOS to ELOS ratio typical stays], "0.000" )
+		displayFolder: Labels
+		lineageTag: 51a3277f-e4b4-41e9-a024-5c613461e1db
+
+	measure 'Network label ALOS' = "Network: " & FORMAT ( [Network ALOS], "0.00" ) & " days"
+		displayFolder: Labels
+		lineageTag: c6538fd1-c59c-4bd8-98eb-7a503b8e3b89
+
+	measure 'Network label Percent ALC days' = "Network: " & FORMAT ( [Network Percent ALC days], "0.0%" )
+		displayFolder: Labels
+		lineageTag: ba00347d-0100-4950-885c-0d8fc1948e49
+
+	measure 'Network label ALC rate' = "Network: " & FORMAT ( [Network ALC rate], "0.0%" )
+		displayFolder: Labels
+		lineageTag: da850e00-4f04-4f47-ad3e-880d9de3b47f
+
+	measure 'Network label readmission rate' = "Network: " & FORMAT ( [Network 30-day readmission rate], "0.0%" )
+		displayFolder: Labels
+		lineageTag: 2e693751-7da7-4a5c-be06-e3c36bad55d6
+
+	measure 'Scope label' = IF ( HASONEVALUE ( dim_site[institution_name] ), VALUES ( dim_site[institution_name] ), "All sites in view" ) & "  |  " & IF ( HASONEVALUE ( dim_fiscal_quarter[fiscal_year_quarter] ), VALUES ( dim_fiscal_quarter[fiscal_year_quarter] ), IF ( HASONEVALUE ( dim_fiscal_quarter[fiscal_year] ), VALUES ( dim_fiscal_quarter[fiscal_year] ), "FY2024-25 to FY2025-26" ) )
+		displayFolder: Labels
+		lineageTag: b6707ba4-b54d-40b3-b2fc-5c4395be4811
+
+	column Value
+		dataType: string
+		isHidden
+		lineageTag: 8b320d5c-7d7d-46d8-86c5-04413addb64e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition 'KPI measures' = calculated
+		mode: import
+		source = ROW ( "Value", "" )
+

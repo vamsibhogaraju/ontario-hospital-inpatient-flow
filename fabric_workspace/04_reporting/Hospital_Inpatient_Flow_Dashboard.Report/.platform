@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Hospital_Inpatient_Flow_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0c8a0f1c-c26f-884e-4f1f-692a7076d177"
+  }
+}

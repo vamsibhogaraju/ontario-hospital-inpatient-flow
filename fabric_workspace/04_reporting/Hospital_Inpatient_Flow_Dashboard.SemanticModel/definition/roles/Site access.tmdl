@@ -1,0 +1,7 @@
+role 'Site access'
+	modelPermission: read
+
+	tablePermission dim_site = dim_site[institution_code] IN CALCULATETABLE ( VALUES ( site_access[institution_code] ), site_access[user_email] = USERPRINCIPALNAME () )
+
+	annotation PBI_Id = 127428ece3c845699b9dcb14b4f88490
+

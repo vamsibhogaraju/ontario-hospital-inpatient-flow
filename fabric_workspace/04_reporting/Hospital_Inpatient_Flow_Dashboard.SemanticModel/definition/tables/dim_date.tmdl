@@ -1,0 +1,141 @@
+table dim_date
+	lineageTag: f74df218-1133-4ea6-970f-728d5378d3cc
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8697ce31-2601-42fb-977e-3e45a16e78e9
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 9ab075e3-7e99-4e1f-a7e5-e1d8067f3152
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column calendar_year
+		dataType: int64
+		formatString: 0
+		lineageTag: c3a98268-52bd-42f2-91c6-408e7923ab90
+		summarizeBy: none
+		sourceColumn: calendar_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_num
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 273ade0a-5a81-4a82-ac7a-026e84c404b9
+		summarizeBy: none
+		sourceColumn: month_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 00959221-29fc-4687-8d9a-2040b9bb37d7
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year
+		dataType: string
+		isHidden
+		lineageTag: f11644e7-6638-479c-8880-67b8265520df
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_period
+		dataType: int64
+		formatString: 0
+		lineageTag: b4135e4f-9cae-4aeb-aadf-51ce883d0b15
+		summarizeBy: none
+		sourceColumn: fiscal_period
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_quarter
+		dataType: string
+		isHidden
+		lineageTag: cc253d17-bba5-4ba8-aaae-7e820f0128cf
+		summarizeBy: none
+		sourceColumn: fiscal_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year_quarter
+		dataType: string
+		isHidden
+		lineageTag: 9e3f1873-4a4b-4124-8b32-e8e1b54e67dd
+		summarizeBy: none
+		sourceColumn: fiscal_year_quarter
+		sortByColumn: fiscal_year_quarter_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year_quarter_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 19b6b8b6-34a1-4883-b8fd-af1eade930db
+		summarizeBy: none
+		sourceColumn: fiscal_year_quarter_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column weekday_name
+		dataType: string
+		isHidden
+		lineageTag: 48f2a6d7-6321-4eaa-abf3-3610b19c8470
+		summarizeBy: none
+		sourceColumn: weekday_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2ac6dcaf-bcb7-44d4-ad4d-f5367692d974
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_stat_holiday
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a6889e9f-b50f-4371-b0da-255ef8677cc2
+		summarizeBy: none
+		sourceColumn: is_stat_holiday
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("p64nqkhbkwju5ffhmsdfpd2xqm-viqwsewzgr7u5kz23lfjnpqyoa.datawarehouse.fabric.microsoft.com", "lh_gold"),
+				    dbo_dim_date = Source{[Schema="dbo",Item="dim_date"]}[Data]
+				in
+				    dbo_dim_date
+
+	annotation PBI_ResultType = Table
+

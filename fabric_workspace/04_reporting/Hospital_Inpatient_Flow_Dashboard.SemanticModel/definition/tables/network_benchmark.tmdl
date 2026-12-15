@@ -1,0 +1,87 @@
+table network_benchmark
+	isHidden
+	lineageTag: 221d82ad-1689-4072-9a3b-b18abf52d596
+
+	column fiscal_year_quarter
+		dataType: string
+		isHidden
+		lineageTag: e4eeaa66-d3be-4b85-9fe1-d14c12c8f57f
+		summarizeBy: none
+		sourceColumn: fiscal_year_quarter
+
+	column typical_acute_los_days
+		dataType: double
+		isHidden
+		lineageTag: 919cdb0d-a4b6-4340-9baa-5b69532e0e1b
+		summarizeBy: none
+		sourceColumn: typical_acute_los_days
+
+	column typical_elos_days
+		dataType: double
+		isHidden
+		lineageTag: 743244a3-616e-4e4f-bfd6-650a2c91b0bb
+		summarizeBy: none
+		sourceColumn: typical_elos_days
+
+	column stays_excl_newborns
+		dataType: int64
+		isHidden
+		lineageTag: 5a8e7dd2-927b-481b-947f-55c50710743f
+		summarizeBy: none
+		sourceColumn: stays_excl_newborns
+
+	column total_bed_days
+		dataType: double
+		isHidden
+		lineageTag: 0da2634f-0f0a-49aa-9ec0-1d1d555a6587
+		summarizeBy: none
+		sourceColumn: total_bed_days
+
+	column alc_days
+		dataType: double
+		isHidden
+		lineageTag: 04d3e6a4-66ff-4086-a512-0d42f2c64875
+		summarizeBy: none
+		sourceColumn: alc_days
+
+	column stays_with_alc
+		dataType: int64
+		isHidden
+		lineageTag: 8a271d9b-6a19-4666-8264-4ba4451b9bc1
+		summarizeBy: none
+		sourceColumn: stays_with_alc
+
+	column index_stays
+		dataType: int64
+		isHidden
+		lineageTag: 2fe22dd0-9060-4b83-a553-0fafba749656
+		summarizeBy: none
+		sourceColumn: index_stays
+
+	column readmitted_30d
+		dataType: int64
+		isHidden
+		lineageTag: 0bbb9ca9-f4d5-4ff9-9a50-2d2647343dc9
+		summarizeBy: none
+		sourceColumn: readmitted_30d
+
+	partition network_benchmark = m
+		mode: import
+		source =
+				let
+				    Source = fact_stay,
+				    Grouped = Table.Group(Source, {"fiscal_year_quarter"}, {
+				        {"typical_acute_los_days", each List.Sum(Table.SelectRows(_, each [is_typical_case] = true and [is_newborn] = false)[acute_los_days]), type number},
+				        {"typical_elos_days", each List.Sum(Table.SelectRows(_, each [is_typical_case] = true and [is_newborn] = false)[elos_days]), type number},
+				        {"stays_excl_newborns", each Table.RowCount(Table.SelectRows(_, each [is_newborn] = false)), Int64.Type},
+				        {"total_bed_days", each List.Sum(Table.SelectRows(_, each [is_newborn] = false)[total_los_days]), type number},
+				        {"alc_days", each List.Sum(Table.SelectRows(_, each [is_newborn] = false)[alc_los_days]), type number},
+				        {"stays_with_alc", each Table.RowCount(Table.SelectRows(_, each [is_newborn] = false and [has_alc] = true)), Int64.Type},
+				        {"index_stays", each Table.RowCount(Table.SelectRows(_, each [is_readmit_index] = true and [readmit_followup_complete] = true)), Int64.Type},
+				        {"readmitted_30d", each Table.RowCount(Table.SelectRows(_, each [is_readmit_index] = true and [readmit_followup_complete] = true and [has_readmission_30d] = true)), Int64.Type}
+				    })
+				in
+				    Grouped
+
+	annotation PBI_ResultType = Table
+

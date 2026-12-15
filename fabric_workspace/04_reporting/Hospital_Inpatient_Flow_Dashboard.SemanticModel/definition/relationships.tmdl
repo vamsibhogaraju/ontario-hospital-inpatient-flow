@@ -1,0 +1,41 @@
+relationship 333a3ab5-4dbe-4603-a1b1-b50b73f20f4e
+	fromColumn: fact_stay.discharge_date_key
+	toColumn: dim_date.date_key
+
+relationship e9587bc5-49bb-4bea-8328-8ed7e8ee3272
+	isActive: false
+	fromColumn: fact_stay.admit_date_key
+	toColumn: dim_date.date_key
+
+relationship 04407316-3555-41ac-b181-30f4ae7fa2d9
+	fromColumn: fact_stay.institution_id
+	toColumn: dim_site.institution_id
+
+relationship 352f469f-f9e6-4cf2-a52a-470c2ba5d01e
+	fromColumn: fact_stay.cmg_code
+	toColumn: dim_cmg.cmg_code
+
+relationship dc3a7da8-355e-47e6-a043-6d2e0609dbe6
+	fromColumn: fact_stay.discharge_disposition
+	toColumn: dim_disposition.disposition_code
+
+relationship 9fd70c6c-7106-4418-bd1f-b819eff9b850
+	fromColumn: fact_stay.mrp_service_id
+	toColumn: dim_service.service_id
+
+relationship 4d86c086-ff33-4795-a1be-789881e9129b
+	fromColumn: fact_stay.age_group
+	toColumn: dim_age_group.age_group
+
+relationship 8375fefe-ae02-4334-8293-d7ee7376771e
+	fromColumn: fact_stay.mrdx_code
+	toColumn: dim_diagnosis.diagnosis_code
+
+relationship 153fc472-ced8-4898-a4cd-eebb1ebc89d2
+	fromColumn: dim_date.fiscal_year_quarter
+	toColumn: dim_fiscal_quarter.fiscal_year_quarter
+
+relationship 0072f680-a902-41f1-b0f4-afbc32d77e7f
+	fromColumn: network_benchmark.fiscal_year_quarter
+	toColumn: dim_fiscal_quarter.fiscal_year_quarter
+

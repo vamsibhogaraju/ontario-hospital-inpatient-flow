@@ -1,0 +1,41 @@
+table dim_fiscal_quarter
+	lineageTag: 5550dc9a-a9e3-456d-b630-a981bb613bf2
+
+	column fiscal_year
+		dataType: string
+		lineageTag: da891450-51da-43bb-bb34-ecca858d42d2
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+	column fiscal_quarter
+		dataType: string
+		lineageTag: 8b6aa007-eaaf-4234-96cf-d3be389bb002
+		summarizeBy: none
+		sourceColumn: fiscal_quarter
+
+	column fiscal_year_quarter
+		dataType: string
+		lineageTag: bfbafa2f-6671-4bb6-9b92-3f4d6513c58d
+		summarizeBy: none
+		sourceColumn: fiscal_year_quarter
+		sortByColumn: fiscal_year_quarter_sort
+
+	column fiscal_year_quarter_sort
+		dataType: int64
+		isHidden
+		lineageTag: 1ef4b858-39c2-45fc-817b-de11a7ebc705
+		summarizeBy: none
+		sourceColumn: fiscal_year_quarter_sort
+
+	partition dim_fiscal_quarter = m
+		mode: import
+		source =
+				let
+				    Source = dim_date,
+				    Kept = Table.SelectColumns(Source, {"fiscal_year", "fiscal_quarter", "fiscal_year_quarter", "fiscal_year_quarter_sort"}),
+				    Distinct = Table.Distinct(Kept)
+				in
+				    Distinct
+
+	annotation PBI_ResultType = Table
+

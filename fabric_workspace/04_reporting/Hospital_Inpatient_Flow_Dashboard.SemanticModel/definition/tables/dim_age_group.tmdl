@@ -1,0 +1,58 @@
+table dim_age_group
+	lineageTag: e04dfa83-e8cc-40fe-9827-3d88b6f36bbb
+
+	column age_group
+		dataType: string
+		lineageTag: f6597755-8176-47b0-b4c2-f46342888c6d
+		summarizeBy: none
+		sourceColumn: age_group
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_min
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bc20555e-b58d-40d8-855d-bdfb5248d5f9
+		summarizeBy: none
+		sourceColumn: age_min
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_max
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 41091a6d-d2ae-4c4b-83af-f0ceed3e983a
+		summarizeBy: none
+		sourceColumn: age_max
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9b928605-0006-4109-a3ef-9539a5b7cd69
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age band 75+' = IF ( dim_age_group[age_min] >= 75, "75+", "Under 75" )
+		dataType: string
+		lineageTag: 4b9f16f6-eedb-409d-b3ec-c06f233c0153
+		summarizeBy: none
+
+	partition dim_age_group = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("p64nqkhbkwju5ffhmsdfpd2xqm-viqwsewzgr7u5kz23lfjnpqyoa.datawarehouse.fabric.microsoft.com", "lh_gold"),
+				    dbo_dim_age_group = Source{[Schema="dbo",Item="dim_age_group"]}[Data]
+				in
+				    dbo_dim_age_group
+
+	annotation PBI_ResultType = Table
+

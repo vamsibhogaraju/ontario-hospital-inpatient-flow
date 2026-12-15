@@ -1,0 +1,69 @@
+table dim_cmg
+	lineageTag: 19b9aea7-5b55-448d-bc70-0b1503d5d68d
+
+	column cmg_code
+		dataType: string
+		lineageTag: 32d43e2b-5b75-4739-be3b-7159876649d9
+		summarizeBy: none
+		sourceColumn: cmg_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmg_description
+		dataType: string
+		lineageTag: cf3e9269-b8f7-4482-9f2b-daf741d825b5
+		summarizeBy: none
+		sourceColumn: cmg_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column case_group
+		dataType: string
+		lineageTag: f4e5bae0-c045-4020-89a3-ce3c82eb9d26
+		summarizeBy: none
+		sourceColumn: case_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column typical_elos_days
+		dataType: double
+		isHidden
+		lineageTag: 3104b051-1804-4082-99e6-fd41ef9f4607
+		summarizeBy: none
+		sourceColumn: typical_elos_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column typical_riw
+		dataType: double
+		isHidden
+		lineageTag: 358b857d-0660-4f8e-9c07-3d074f6808f1
+		summarizeBy: none
+		sourceColumn: typical_riw
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_hig_selected
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1bf7484a-87fe-4d7f-813b-21f18bd17589
+		summarizeBy: none
+		sourceColumn: is_hig_selected
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_cmg = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("p64nqkhbkwju5ffhmsdfpd2xqm-viqwsewzgr7u5kz23lfjnpqyoa.datawarehouse.fabric.microsoft.com", "lh_gold"),
+				    dbo_dim_cmg = Source{[Schema="dbo",Item="dim_cmg"]}[Data]
+				in
+				    dbo_dim_cmg
+
+	annotation PBI_ResultType = Table
+

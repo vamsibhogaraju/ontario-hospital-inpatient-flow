@@ -1,0 +1,39 @@
+table dim_diagnosis
+	lineageTag: db255ff9-0272-4cbc-8ed9-813cf7f9eb30
+
+	column diagnosis_code
+		dataType: string
+		isHidden
+		lineageTag: 59e578ec-3d65-4319-8ee2-225ff950224d
+		summarizeBy: none
+		sourceColumn: diagnosis_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column diagnosis_description
+		dataType: string
+		lineageTag: 2a3c0b23-f731-4a9f-b1b4-3d29badb008d
+		summarizeBy: none
+		sourceColumn: diagnosis_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column icd_chapter
+		dataType: string
+		lineageTag: 67198f0e-58b9-4e45-bac2-79be02edf540
+		summarizeBy: none
+		sourceColumn: icd_chapter
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_diagnosis = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("p64nqkhbkwju5ffhmsdfpd2xqm-viqwsewzgr7u5kz23lfjnpqyoa.datawarehouse.fabric.microsoft.com", "lh_gold"),
+				    dbo_dim_diagnosis = Source{[Schema="dbo",Item="dim_diagnosis"]}[Data]
+				in
+				    dbo_dim_diagnosis
+
+	annotation PBI_ResultType = Table
+

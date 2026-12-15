@@ -1,0 +1,24 @@
+table site_access
+	isHidden
+	lineageTag: 75f2003c-44d7-47d8-9068-8c4a32e18913
+
+	column user_email
+		dataType: string
+		isHidden
+		lineageTag: 273368b4-347f-4120-8b66-68365951505f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [user_email]
+
+	column institution_code
+		dataType: string
+		isHidden
+		lineageTag: d83cf1db-fba7-4cf6-bf42-72ab000702e8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [institution_code]
+
+	partition site_access = calculated
+		mode: import
+		source = DATATABLE ( "user_email", STRING, "institution_code", STRING, { { "vamsi@vamsibhogaraju86gmail.onmicrosoft.com", "TCH" }, { "vamsi@vamsibhogaraju86gmail.onmicrosoft.com", "CHN" }, { "vamsi@vamsibhogaraju86gmail.onmicrosoft.com", "CHE" }, { "vamsi@vamsibhogaraju86gmail.onmicrosoft.com", "RUR" }, { "tch.manager@example.org", "TCH" }, { "chn.manager@example.org", "CHN" }, { "che.manager@example.org", "CHE" }, { "rur.manager@example.org", "RUR" } } )
+

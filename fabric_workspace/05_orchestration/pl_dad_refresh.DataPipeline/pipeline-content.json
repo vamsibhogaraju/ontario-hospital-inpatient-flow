@@ -1,0 +1,142 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "99849cf3-5aa1-9f21-4450-4c1adc34b7d9",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "landing_root": {
+              "value": "Files/landing/dad",
+              "type": "string"
+            },
+            "batch_id": {
+              "value": "2026-12-06",
+              "type": "string"
+            }
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Bronze load",
+        "dependsOn": []
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "0d3d83c6-ea26-99d6-4fbe-0f74bbb495b1",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "source_lakehouse": {
+              "value": "lh_bronze",
+              "type": "string"
+            },
+            "source_schema": {
+              "value": "dbo",
+              "type": "string"
+            },
+            "target_lakehouse": {
+              "value": "lh_silver",
+              "type": "string"
+            },
+            "target_schema": {
+              "value": "dbo",
+              "type": "string"
+            },
+            "preview_only": {
+              "value": false,
+              "type": "bool"
+            },
+            "fy_start": {
+              "value": "2024-04-01",
+              "type": "string"
+            },
+            "fy_end": {
+              "value": "2026-03-31",
+              "type": "string"
+            }
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Silver clean",
+        "dependsOn": [
+          {
+            "activity": "Bronze load",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "11e95fd1-1773-b2fa-46cd-a15a8488d574",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "source_lakehouse": {
+              "value": "lh_silver",
+              "type": "string"
+            },
+            "source_schema": {
+              "value": "dbo",
+              "type": "string"
+            },
+            "target_lakehouse": {
+              "value": "lh_gold",
+              "type": "string"
+            },
+            "target_schema": {
+              "value": "dbo",
+              "type": "string"
+            },
+            "preview_only": {
+              "value": false,
+              "type": "bool"
+            },
+            "fy_end": {
+              "value": "2026-03-31",
+              "type": "string"
+            },
+            "readmit_window_days": {
+              "value": "30",
+              "type": "int"
+            },
+            "expected_fact_stay_rows": {
+              "value": "59484",
+              "type": "int"
+            }
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Gold build",
+        "dependsOn": [
+          {
+            "activity": "Silver clean",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
